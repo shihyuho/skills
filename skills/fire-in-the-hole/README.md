@@ -1,6 +1,6 @@
 # fire-in-the-hole
 
-Explicitly invoke `fire-in-the-hole` to run `scope-it --publish` and `go-for-it` for the current work.
+Explicitly invoke `fire-in-the-hole` to run `scope-it` and `go-for-it` for the current work. `scope-it` stops once, at its alignment, before anything is written.
 
 ## Usage
 
