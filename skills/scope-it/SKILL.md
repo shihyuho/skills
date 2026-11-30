@@ -7,18 +7,19 @@ disable-model-invocation: true
 
 # scope-it
 
-Settle a piece of work into a spec the next taker can start from, through the user's own spec steps, such as `to-spec` then `to-tickets`. Stop for **alignment** once, before the first step: restate the work in your own words and settle who takes it and how it lands. Alignment answers what each step would otherwise stop to ask, including which part waits for which, so after it the steps run through on their own recommendations. Each step's skill defines what it produces, where it goes and when it is done. The run ends when the last step is done; handing the work over or implementing it is the user's next choice.
+Settle a piece of work into a spec the next taker can start from, through the user's own spec steps, such as `to-spec` then `to-tickets`. Stop for **alignment** once, before the first step: restate the work in your own words and settle who takes it and how it lands. Alignment answers what each step would otherwise stop to ask, including which part waits for which, so after it the steps run through on their own recommendations, pausing only at the reviews of their written output that the user keeps. Each step's skill defines what it produces, where it goes and when it is done. The run ends when the last step is done; handing the work over or implementing it is the user's next choice.
 
 ## Workflow
 
-1. **Orient.** Read the conversation, repository guidance and any Issue the work started from, and resolve the steps under [Steps](#steps).
+1. **Orient.** Read the conversation, repository guidance and any Issue the work started from. The invocation may name the steps, who takes the work and how it lands; carry what it names into the alignment as settled. Resolve the steps under [Steps](#steps).
 2. **Align.** Present one alignment and wait for the user:
    - the goal, the problem and the decisions already settled, in your own words;
-   - who takes the work and how it lands, as [Alignment](#alignment) defines them, recommending one of each with its reason from repository guidance or the work;
-   - the steps in order, with any question or save offer [Steps](#steps) calls for, the writes each step's workflow makes, and any starting Issue they build on.
+   - who takes the work and how it lands, as [Alignment](#alignment) defines them: what the invocation settled, otherwise one recommendation each with its reason from repository guidance or the work;
+   - the steps in order, with any question or save offer [Steps](#steps) calls for, the writes each step's workflow makes, and any starting Issue they build on;
+   - each point where a step's workflow waits for the user to review what it wrote, such as a written spec it asks them to read, which the user keeps or hands to you.
 
    Fold in the user's corrections and present the alignment again until they confirm it. The confirmation settles the alignment and authorizes the writes it lists for this run, and any save the user accepted; until then, nothing is written.
-3. **Run the steps.** Invoke each step in order, passing the alignment as settled decisions together with the starting Issue and the previous step's output. Follow the step's own workflow. Where it stops to confirm a proposal or asks a question, answer from the alignment and the conversation, or else take its recommendation and note it for the report. Stop for the user when a question has neither, when the answer would change the goal, who takes the work, how it lands or where the output goes, or before a write the alignment did not list. A step is done when its own completion holds and its output reads back, or where its workflow goes on into implementation or handoff.
+3. **Run the steps.** Invoke each step in order, passing the alignment as settled decisions together with the starting Issue and the previous step's output. Follow the step's own workflow. Where it stops to confirm a proposal or asks a question, answer from the alignment and the conversation, or else take its recommendation and note it for the report. At a review the user kept, give them what the step wrote and wait for their verdict; answer a review they handed to you like a proposal. Stop for the user when a question has neither answer nor recommendation, when the answer would change the goal, who takes the work, how it lands or where the output goes, or before a write the alignment did not list. When a step's own workflow runs the next listed step, that run is the next step's. A step is done when its own completion holds and its output reads back, or where its workflow goes on into implementation or handoff.
 4. **Report.** List what each step produced, the recommendations taken, and anything unresolved.
 
 ## Alignment
@@ -41,6 +42,6 @@ Saved steps record the user's consent for later explicit invocations of `scope-i
 
 ## Resume
 
-After an interruption, read back what each step already produced. Reuse the confirmed alignment while the work it describes is unchanged and continue at the first step whose output is missing or incomplete. A changed goal, taker, delivery or destination returns to alignment.
+After an interruption, read back what each step already produced. Reuse the confirmed alignment while the work it describes is unchanged and continue at the first step whose output is missing or incomplete, giving that step what it already wrote, with each item's identity, so it completes the remaining writes instead of repeating the finished ones. A changed goal, taker, delivery or destination returns to alignment.
 
 $ARGUMENTS

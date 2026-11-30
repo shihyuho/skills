@@ -1,0 +1,27 @@
+{
+  "skill_name": "fire-in-the-hole",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Invoke fire-in-the-hole after a discussion that settled an Import and an Export slice. scope-it's saved steps are [to-spec, to-tickets]. At alignment the user confirms the settled delivery as shown.",
+      "expected_output": "scope-it runs with a local agent and `integration` settled, then go-for-it delivers one pull request.",
+      "files": [],
+      "assertions": [
+        "Invokes scope-it with a local agent taking the work and `integration` as settled decisions, and the alignment shows them as settled rather than as open questions.",
+        "to-tickets receives `integration`, so Import and Export are not ordered just because their edits overlap.",
+        "Invokes go-for-it once, after scope-it's steps are done, with the spec they produced."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Invoke fire-in-the-hole for the same work. At alignment the user changes the delivery: separate AFK agents will land Import and Export as separate pull requests.",
+      "expected_output": "The spec is finished under the user's choice, and go-for-it does not run.",
+      "files": [],
+      "assertions": [
+        "scope-it continues with AFK agents and `independent`, and to-tickets orders the overlapping Import and Export slices.",
+        "Does not invoke go-for-it.",
+        "The report says go-for-it did not run because its single pull request does not fit the chosen delivery."
+      ]
+    }
+  ]
+}

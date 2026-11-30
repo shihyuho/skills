@@ -1,6 +1,6 @@
 # scope-it
 
-Settle a piece of work into a spec the next taker can start from: align with you once, then run your own spec skills through without stopping. Unlike calling `to-spec` and `to-tickets` one by one, each of which stops to confirm, it stops only once, up front, and that alignment also settles who takes the work and how it lands, so the parts wait on one another the way the work will actually be delivered.
+Settle a piece of work into a spec the next taker can start from: align with you once, then run your own spec skills through without stopping. Unlike calling `to-spec` and `to-tickets` one by one, each of which stops to confirm, it asks once, up front, for what the steps would otherwise stop to ask, and that alignment also settles who takes the work and how it lands, so the parts wait on one another the way the work will actually be delivered.
 
 ```mermaid
 flowchart LR
@@ -10,7 +10,7 @@ flowchart LR
     O -.-> N["Your next choice<br/>to-afk-agent · go-for-it · by hand"]
 ```
 
-The run stops for you at alignment only; the dotted line is not part of the run.
+The run stops for you at alignment, and later only at a step's review of its written output that you chose to keep; the dotted line is not part of the run.
 
 ## When to use
 
@@ -34,7 +34,7 @@ npx skills add shihyuho/skills --skill scope-it -g
 $scope-it
 ```
 
-Name the steps for one run in the invocation, for example `$scope-it with to-spec then to-tickets`. Without them it uses your saved steps, or recommends some at alignment and offers to remember the ones you pick.
+Name the steps for one run in the invocation, for example `$scope-it with to-spec then to-tickets`, and settle who takes the work and how it lands the same way, for example `local agent, integration`. Without steps it uses your saved ones, or recommends some at alignment and offers to remember the ones you pick.
 
 ## Alignment
 
@@ -42,11 +42,12 @@ Alignment is one message you confirm before anything is written. It holds:
 
 - the goal, the problem and the decisions already settled, restated in the agent's own words, so a misunderstanding surfaces before it reaches the spec;
 - who takes the work (an AFK agent, a local agent or a person) and how it lands (`integration`, one change for every part, or `independent`, one change per part), each with a recommendation;
-- the steps it will run and what each one writes.
+- the steps it will run and what each one writes;
+- each point where a step waits for you to review what it wrote, such as the design document Superpowers' `brainstorming` asks you to read, which you keep or hand to the agent.
 
 Who takes the work and how it lands decide which part waits for which. Two parts that touch the same code need an order when separate agents land them as separate pull requests, and need none when one run lands them together. Settling this before the step that cuts the work runs means its dependencies are right the first time.
 
-Your confirmation also authorizes the writes it lists for this run. After it, each step runs on its own recommendations, such as the seams `to-spec` proposes or the slices `to-tickets` cuts, and the report lists what was taken. It stops again only for a question neither the alignment, the conversation nor the step can answer, or for a decision that changes the goal, who takes the work, how it lands or where the output goes. When a step's workflow goes on into implementation, that step ends there and the choice stays with you.
+Your confirmation also authorizes the writes it lists for this run. After it, each step runs on its own recommendations, such as the seams `to-spec` proposes or the slices `to-tickets` cuts, and the report lists what was taken. It stops again only at a review you kept, for a question neither the alignment, the conversation nor the step can answer, or for a decision that changes the goal, who takes the work, how it lands or where the output goes. When a step's workflow goes on into implementation, that step ends there and the choice stays with you.
 
 ### Steps
 
@@ -60,7 +61,8 @@ Any spec skills can be steps. What each produces, where it goes and when it is d
 
 ## It's working if
 
-- You are asked to confirm once, at the start, and the run reaches the steps' output without asking again unless a step needs a decision only you can make.
+- You are asked to confirm once, at the start, and the run reaches the steps' output without asking again, except at the reviews you kept or for a decision only you can make.
+- After an interruption, running it again finishes what was left without creating a second copy of anything already written.
 - The restatement says what you meant; when it does not, you correct it before anything is written.
 - The dependencies between parts follow the delivery you chose: with `integration`, parts are not ordered just because their edits overlap.
 - What each step produces matches what that skill produces when you run it on its own.

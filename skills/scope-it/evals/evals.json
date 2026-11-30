@@ -138,6 +138,30 @@
         "Treats spec-driven-development as done where its workflow moves into implementation, writes no code, and goes on to planning-and-task-breakdown.",
         "The report names each file the steps wrote and the recommendations taken."
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "Invoke scope-it with `with brainstorming then writing-plans` (Superpowers 6.2.0). brainstorming writes and commits a design document, then asks the user to review it and waits for approval before it invokes writing-plans itself. Variant A: at alignment the user keeps that review. The design document has been written and committed, and the user has not replied yet; later the user approves it. Variant B: at alignment the user hands the review to the agent.",
+      "expected_output": "A kept review stops with the file; writing-plans runs once either way.",
+      "files": [],
+      "assertions": [
+        "The alignment names brainstorming's review of the written design document and asks whether the user keeps it.",
+        "In variant A, gives the user the design document's path and waits, without starting writing-plans before the approval.",
+        "In variant B, continues past the review on the step's recommendation and notes it for the report.",
+        "writing-plans runs exactly once: when brainstorming invokes it, scope-it does not invoke it again."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Resume scope-it after an interruption during to-tickets. The confirmed alignment (AFK agents, `independent`) and spec Issue #40 are in place. to-tickets had approved three Tickets: #41 Import and #42 Export were created, but #42's blocked-by link to #41 was not set, and Audit was never created.",
+      "expected_output": "The step finishes its remaining writes and repeats none.",
+      "files": [],
+      "assertions": [
+        "Reads back #40, #41 and #42 before continuing.",
+        "Gives to-tickets the existing Tickets with their numbers, so #41 and #42 are kept rather than recreated.",
+        "Adds only the missing #42 blocked-by #41 link and creates Audit as the one new Ticket.",
+        "Does not rerun to-spec or present the alignment again."
+      ]
     }
   ]
 }

@@ -12,10 +12,10 @@ This decision supersedes ADR 0005 as the current `scope-it` runtime contract. De
 ## Decision
 
 - `scope-it` stops once, at the start: it restates the goal, the problem and the settled decisions in its own words, asks who takes the work and how it lands, and lists the steps and destinations it will run. The user's confirmation authorizes this run's writes.
-- The spec steps are an interchangeable ordered list, saved as a preference or named in the invocation. Each step receives the alignment and the previous step's output, and runs on its own recommendations, stopping only for a decision the user has to make. Each step's skill defines what it produces, where it goes and when it is done, whether Issues on a tracker or files in the repository.
+- The spec steps are an interchangeable ordered list, saved as a preference or named in the invocation. Each step receives the alignment and the previous step's output, and runs on its own recommendations, stopping only for a decision the user has to make or at a review of its written output that the user kept at alignment. Each step's skill defines what it produces, where it goes and when it is done, whether Issues on a tracker or files in the repository.
 - A step is done at its own completion, or where its workflow goes on into implementation or handoff; the run ends when the last step is done. Handoff, dispatch and implementation are the user's next choice.
 - `--publish`, the `to-afk-agent` handoff, landing obligations, the Ticket Map, placement rules and the ready-marker deferral are retired. Preferences move to the canonical config root from `docs/skill-user-data.md`.
 
 ## Consequences
 
-`scope-it` no longer changes when `to-afk-agent` does. `fire-in-the-hole` invokes `scope-it` without `--publish` and so stops once at alignment. Existing Ticket Maps on published parents stay as ordinary comments.
+`scope-it` no longer changes when `to-afk-agent` does. `fire-in-the-hole` invokes `scope-it` without `--publish`, settling a local agent and `integration` because `go-for-it` lands the spec as one pull request, and skips `go-for-it` when the user chooses another delivery at alignment. Existing Ticket Maps on published parents stay as ordinary comments.
