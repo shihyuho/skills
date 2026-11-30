@@ -1,27 +1,18 @@
-# Planning skill preferences
+# Step preferences
 
-Read this when choosing a role from saved defaults, remembering or changing a choice, or migrating preference data. Role precedence and host invocation rules remain in the main workflow.
+Read this before saving steps, before migrating preference data, or when the config directory has no `steps.json` and a legacy file exists. The config directory, step precedence and host invocation rules stay in the main workflow.
 
-## Read and interpret
+## Read legacy files
 
-Use `~/.config/softleader/agent-skills/scope-it/sources.json` for cross-repository defaults. Only when it is absent, read the legacy `~/.config/softleader/agent-skills/scope-it-remake/sources.json`.
+Earlier versions kept role choices at `~/.config/softleader/agent-skills/scope-it/sources.json`, and before that at `~/.config/softleader/agent-skills/scope-it-remake/sources.json`. While the canonical file is absent, read the first of these that exists, read-only, and tell the user the canonical path each time you use it.
 
-```json
-{"schema_version":3,"scope":"<skill identity>","tickets":"<skill identity>"}
-```
+- **v3** (`{"schema_version":3,"scope":"<skill identity>","tickets":"<skill identity>"}`) records the user's selection and consent: use it as the steps `[scope, tickets]`, leaving out a role it lacks.
+- **v2, v1 or an unknown version** carries no consent this workflow can rely on: offer its choices as the recommended steps at alignment, and treat them as chosen only when the user picks them.
 
-V3 records explicit user selection and consent to future planning delegation on explicit invocations of this coordinator. It grants no publication, Git or implementation authority; internal chaining still follows host invocation rules. Explain that consent when selecting a choice to remember.
+## Migrate
 
-For older data:
+Copy legacy choices to the canonical file only when the user asks for the migration. First confirm, without writing, the source file, the steps it yields and any canonical file already present. Create the canonical directory without overwriting or merging existing canonical data, write the v4 file, and read it back. Leave the legacy file in place unless the user approves removing it. Report the old path, the new path and the readback.
 
-- **V2:** retain usable choices, but obtain missing delegation consent before invoking explicit-only roles and before v3 migration.
-- **V1:** resolve explicit choice > `global` > unanimous legacy `repositories`; clarify conflicting values. Approve conversion/removal of legacy containers with consent for every retained role.
-- **Unknown version or unusable file:** clarify the affected choices or recovery before using or replacing it.
+## Save the approved steps
 
-Reading legacy data does not authorize migration. Copy accepted values to the canonical path only in an approved preference write; leave the legacy file unchanged unless its removal is approved.
-
-## Save only the approved delta
-
-Include preference writes in final approval. Preserve unrelated fields and omit unresolved roles.
-
-Before saving, reread the file and preserve unrelated concurrent changes. Renew approval when affected values differ from the approved proposal. Verify the saved delta; a save failure leaves only that operation unresolved, without republishing artifacts.
+Propose the exact steps to save, with the consent they record, and save only after the user approves. Reread the canonical file first and keep its unrelated fields; when its steps changed since the proposal, propose again. Read the file back after writing. A failed save leaves only the save unresolved; what the steps produced stands.

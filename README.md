@@ -15,12 +15,12 @@ Shihyu's curated collection of agent skills.
 - **[commit](skills/commit/)** - Commit the selected changes, leaving everything outside the selection as found.
 - **[create-branch](skills/create-branch/)** - Put the current work on its own descriptive branch, linked to its issue when there is one.
 - **[create-worktree](skills/create-worktree/)** - Start the work in its own Git worktree under `~/code/worktrees` and continue there.
-- **[fire-in-the-hole](skills/fire-in-the-hole/)** - Run `scope-it --publish` and `go-for-it` for the current work.
+- **[fire-in-the-hole](skills/fire-in-the-hole/)** - Run `scope-it` and `go-for-it` for the current work.
 - **[grill-minimal](skills/grill-minimal/)** - Grill a plan, decision, or idea toward the smallest complete solution: the simplest approach and narrowest scope that still meet its goals and constraints.
 - **[open-pr](skills/open-pr/)** - Get the current work into a verified pull request, changing only what does not yet match the work.
 - **[push](skills/push/)** - Push the current work to one verified destination, committing it first only if it is still uncommitted.
 - **[revisit](skills/revisit/)** - Recover why a ticket or PR exists and what changed, reassess it against the current version, and discuss the smallest complete change if one is still needed.
-- **[scope-it](skills/scope-it/)** - Coordinate interchangeable planning skills into a Ticket Map and a verified AFK handoff through `to-afk-agent`, using `--publish` to complete the agreed workflow without routine confirmation.
+- **[scope-it](skills/scope-it/)** - Settle a piece of work into a spec the next taker can start from: align with you once, then run your own spec skills through without stopping.
 - **[skill-review](skills/skill-review/)** - Review a skill against writing-for-agents, skill-creator and its repository's guidance, applying the warranted corrections with `--fix`.
 - **[splitoff](skills/splitoff/)** - Hand the current conversation to a Claude Code background agent or a native Codex subagent using a generated handoff summary.
 

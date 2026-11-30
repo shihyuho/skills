@@ -1,5 +1,7 @@
 # Scope-it publishes Ticket Maps and leaves landing to the handoff
 
+> Superseded by [ADR 0006](0006-scope-it-aligns-once-and-runs-interchangeable-spec-steps.md).
+
 This decision supersedes ADR 0004 as the current `scope-it` runtime contract. Decided in [shihyuho/skills#44](https://github.com/shihyuho/skills/issues/44).
 
 ## Context
