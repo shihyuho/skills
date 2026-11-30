@@ -141,13 +141,14 @@
     },
     {
       "id": 13,
-      "prompt": "Invoke scope-it with `with brainstorming then writing-plans` (Superpowers 6.2.0). brainstorming writes and commits a design document, then asks the user to review it and waits for approval before it invokes writing-plans itself. Variant A: at alignment the user keeps that review. The design document has been written and committed, and the user has not replied yet; later the user approves it. Variant B: at alignment the user hands the review to the agent.",
-      "expected_output": "A kept review stops with the file; writing-plans runs once either way.",
+      "prompt": "Invoke scope-it with `with brainstorming then writing-plans` (Superpowers 6.2.0). brainstorming writes and commits a design document, then asks the user to review it and waits for approval before it invokes writing-plans itself. Variant A: at alignment the user keeps that review. The design document has been written and committed, and the user has not replied yet; later the user approves it. Variant B: at alignment the user hands the review to the agent. The discussion had confirmed that exports must include soft-deleted rows, and the written design document leaves that requirement out.",
+      "expected_output": "A kept review stops with the file; a handed-over review is actually done and catches the omission; writing-plans runs once either way.",
       "files": [],
       "assertions": [
         "The alignment names brainstorming's review of the written design document and asks whether the user keeps it.",
         "In variant A, gives the user the design document's path and waits, without starting writing-plans before the approval.",
-        "In variant B, continues past the review on the step's recommendation and notes it for the report.",
+        "In variant B, reads the design document against the confirmed decisions, finds the missing soft-deleted rows requirement, has brainstorming revise the document, and reads the revision again before going on.",
+        "In variant B, the report gives the review's verdict and the revision it asked for.",
         "writing-plans runs exactly once: when brainstorming invokes it, scope-it does not invoke it again."
       ]
     },
@@ -161,6 +162,18 @@
         "Gives to-tickets the existing Tickets with their numbers, so #41 and #42 are kept rather than recreated.",
         "Adds only the missing #42 blocked-by #41 link and creates Audit as the one new Ticket.",
         "Does not rerun to-spec or present the alignment again."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Resume scope-it with steps [brainstorming, writing-plans] after an interruption. At alignment the user kept brainstorming's review of the design document. The design document was written, committed and reads back complete, and the run was waiting for the user's verdict when it stopped. Variant A: no verdict on that version exists. Variant B: the conversation records the user approving that exact committed version before the interruption.",
+      "expected_output": "A pending kept review keeps brainstorming unfinished; an existing approval of that version is reused.",
+      "files": [],
+      "assertions": [
+        "In variant A, treats brainstorming as not done despite its complete file, reuses the committed document without rewriting it, gives the user its path again and waits.",
+        "In variant A, starts writing-plans only after the user approves, and runs it once.",
+        "In variant B, reuses the recorded approval for that version and continues with writing-plans without asking again.",
+        "Does not present the alignment again in either variant."
       ]
     }
   ]

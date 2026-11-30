@@ -43,7 +43,7 @@ Alignment is one message you confirm before anything is written. It holds:
 - the goal, the problem and the decisions already settled, restated in the agent's own words, so a misunderstanding surfaces before it reaches the spec;
 - who takes the work (an AFK agent, a local agent or a person) and how it lands (`integration`, one change for every part, or `independent`, one change per part), each with a recommendation;
 - the steps it will run and what each one writes;
-- each point where a step waits for you to review what it wrote, such as the design document Superpowers' `brainstorming` asks you to read, which you keep or hand to the agent.
+- each point where a step waits for you to review what it wrote, such as the design document Superpowers' `brainstorming` asks you to read, which you keep or hand to the agent; a review you hand over is one the agent actually does, checking the document against what you confirmed and having the step revise what is missing.
 
 Who takes the work and how it lands decide which part waits for which. Two parts that touch the same code need an order when separate agents land them as separate pull requests, and need none when one run lands them together. Settling this before the step that cuts the work runs means its dependencies are right the first time.
 
@@ -62,7 +62,8 @@ Any spec skills can be steps. What each produces, where it goes and when it is d
 ## It's working if
 
 - You are asked to confirm once, at the start, and the run reaches the steps' output without asking again, except at the reviews you kept or for a decision only you can make.
-- After an interruption, running it again finishes what was left without creating a second copy of anything already written.
+- After an interruption, running it again finishes what was left without creating a second copy of anything already written, and still waits on a review you kept that you have not answered.
+- The report gives the verdict of each review you handed to the agent, with any revision it asked the step for.
 - The restatement says what you meant; when it does not, you correct it before anything is written.
 - The dependencies between parts follow the delivery you chose: with `integration`, parts are not ordered just because their edits overlap.
 - What each step produces matches what that skill produces when you run it on its own.
