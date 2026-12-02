@@ -1,0 +1,6 @@
+interface:
+  display_name: "moonshot"
+  short_description: "Codebase moonshots, then a harness retro"
+  default_prompt: "Use $moonshot on this codebase."
+policy:
+  allow_implicit_invocation: false
