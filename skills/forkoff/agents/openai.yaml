@@ -1,0 +1,6 @@
+interface:
+  display_name: "forkoff"
+  short_description: "Fork this conversation into another terminal"
+  default_prompt: "Use $forkoff to give me one command that forks this conversation into another terminal."
+policy:
+  allow_implicit_invocation: false

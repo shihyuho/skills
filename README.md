@@ -16,6 +16,7 @@ Shihyu's curated collection of agent skills.
 - **[create-branch](skills/create-branch/)** - Put the current work on its own descriptive branch, linked to its issue when there is one.
 - **[create-worktree](skills/create-worktree/)** - Start the work in its own Git worktree under `~/code/worktrees` and continue there.
 - **[fire-in-the-hole](skills/fire-in-the-hole/)** - Run `scope-it` and `go-for-it` for the current work.
+- **[forkoff](skills/forkoff/)** - Hand you one command that forks this conversation, whole transcript included, into a session you resume in another terminal while this one carries on.
 - **[grill-minimal](skills/grill-minimal/)** - Grill a plan, decision, or idea toward the smallest complete solution: the simplest approach and narrowest scope that still meet its goals and constraints.
 - **[moonshot](skills/moonshot/)** - Hand the agent four moonshots for the codebase (100x faster, half the code, every fixed bug as a property test, every implicit invariant proven or refuted), then retro the run for harness changes that let future agents meet them.
 - **[open-pr](skills/open-pr/)** - Get the current work into a verified pull request, changing only what does not yet match the work.
