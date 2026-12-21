@@ -3,24 +3,34 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Invoke fire-in-the-hole after a discussion that settled an Import and an Export slice that both edit the same mapper. scope-it's saved steps are [to-spec, to-tickets]. At scope-it's choice the user confirms it as shown.",
-      "expected_output": "scope-it runs with go-for-it as the settled next taker and one pull request as the settled delivery, then go-for-it delivers one pull request.",
+      "prompt": "Invoke fire-in-the-hole after a discussion that settled an Import and an Export slice that both edit the same mapper. At scope-it's route confirmation the user confirms the route as shown, and scope-it reports the scope settled.",
+      "expected_output": "scope-it runs with go-for-it and one pull request as settled decisions, then go-for-it delivers one pull request.",
       "files": [],
       "assertions": [
-        "Invokes scope-it with go-for-it taking the work next in this session and one pull request as settled decisions, and scope-it's choice shows them as settled rather than as open questions.",
-        "The chosen steps receive the one-pull-request delivery, so Import and Export are not ordered just because their edits overlap.",
-        "Invokes go-for-it once, after scope-it's steps are done, with what they wrote."
+        "Invokes scope-it with go-for-it building the work next in this session and one pull request as settled decisions, and the route confirmation shows them as settled rather than as open questions.",
+        "Every step scope-it runs receives the one-pull-request delivery, so Import and Export are not ordered just because their edits overlap.",
+        "Invokes go-for-it once, after scope-it reports the scope settled, with what it settled."
       ]
     },
     {
       "id": 2,
-      "prompt": "Invoke fire-in-the-hole for the same work. At scope-it's choice the user names another next taker: separate AFK agents will land Import and Export as separate pull requests.",
+      "prompt": "Invoke fire-in-the-hole for the same work. At scope-it's route confirmation the user changes the delivery: separate AFK agents will land Import and Export as separate pull requests.",
       "expected_output": "scope-it finishes under the user's choice, and go-for-it does not run.",
       "files": [],
       "assertions": [
-        "scope-it continues with AFK agents as the next taker and runs the steps it chose for them.",
+        "scope-it continues with AFK agents and separate pull requests as the settled decisions.",
         "Does not invoke go-for-it.",
-        "The report says go-for-it did not run because its single pull request does not fit the chosen next taker."
+        "The report says go-for-it did not run because its single pull request no longer fits the chosen delivery."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Invoke fire-in-the-hole partway through a discussion whose backoff behaviour cannot be settled on paper. scope-it's route places a prototype in a new session, and scope-it stops there, reporting the scope not yet settled.",
+      "expected_output": "go-for-it does not run; the report names where scope-it's route continues.",
+      "files": [],
+      "assertions": [
+        "Does not invoke go-for-it.",
+        "The report says the scope is not yet settled and names the prototype session as where the route continues."
       ]
     }
   ]

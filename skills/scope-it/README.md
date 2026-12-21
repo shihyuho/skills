@@ -1,17 +1,28 @@
 # scope-it
 
-After a discussion, choose which of your spec skills the work still needs, possibly none, and run them one by one. Unlike running the same `to-spec` then `to-tickets` sequence every time, it skips any step whose output already exists or that the next taker does not need, so a spec is not written twice and a change you are about to build yourself gets no paperwork.
+Settle the work's scope from wherever it stands, running the route `ask-matt` suggests and stopping before implementation. Unlike asking `ask-matt` yourself, which leaves you with a recommendation, it runs the route; and unlike following that route to its end, it stops once the scope is settled, before anything is built.
+
+```mermaid
+flowchart LR
+    C["This context<br/>wherever the work stands"] --> G["The gap<br/>what is settled · what is not · what is recorded"]
+    G --> R["ask-matt's route<br/>confirmed by you"]
+    R --> S["Steps<br/>e.g. to-spec, to-tickets"]
+    S --> D["Settled scope"]
+    D -.-> N["Your next choice<br/>implement · hand off"]
+```
+
+The run stops for you at the route, and then wherever a step normally asks you; the dotted line is not part of the run.
 
 ## When to use
 
-- You have finished discussing a piece of work and are not sure whether it needs a spec, tickets, both or nothing before someone builds it.
-- You keep a set of spec skills and want only the ones this work needs, run in their usual order.
+- You are partway through or at the end of a discussion, want the scope settled, and are not sure which of Matt Pocock's skills get it there: more grilling, a prototype, `wayfinder`, `to-spec`, `to-tickets`, or nothing.
+- You want the route run rather than only recommended, and to decide on implementation yourself.
 
-This skill must be invoked explicitly. Use `ask-matt` instead when the question is which flow fits your situation at all, because `scope-it` starts once the discussion is done.
+This skill must be invoked explicitly. Use `ask-matt` on its own when you want advice for another phase, such as building or triage, because `scope-it` runs only the part of a route that settles scope.
 
 ## Before you start
 
-Install the spec skills you want it to choose from, set up as they require; Matt Pocock's `to-spec` and `to-tickets`, for example, need their tracker configured. Candidates you choose to remember are saved in `~/.config/shihyuho/skills/scope-it/steps.json`. To install this skill on its own:
+Install [Matt Pocock's skills](https://github.com/mattpocock/skills) and run `/setup-matt-pocock-skills`, which configures the issue tracker `to-spec`, `to-tickets` and `wayfinder` publish to. To install this skill on its own:
 
 ```bash
 npx skills add shihyuho/skills --skill scope-it -g
@@ -23,54 +34,50 @@ npx skills add shihyuho/skills --skill scope-it -g
 $scope-it
 ```
 
-### Options
-
-Add these to the invocation in plain words; anything you leave out is inferred or recommended at the choice.
-
-| Option | Example | Without it |
-| --- | --- | --- |
-| Candidates for this run | `$scope-it from to-spec, to-tickets` | Your saved candidates, or a recommendation it offers to remember |
-| Who takes the work next, and how | `an AFK agent takes each part` | Inferred from the work, the conversation and repository guidance |
+Add any decision already settled to the invocation, for example `$scope-it, it lands as one pull request`; the route confirmation shows it, and every step receives it.
 
 ## The gap
 
-The gap is what the next taker needs to start, less what they can already open. Who takes the work next decides what they need: another session, agent or person needs the decisions written down, and work taken in separate parts needs the parts and their order. What they can already open is anything written about the work where they will look, such as the Issue it started from or an earlier run's spec.
+The gap is what stands between this context and a settled scope: decisions not yet made, and decisions made but not yet recorded where whoever takes the work will look. Nothing is assumed about how far the discussion got, and whatever is already recorded, such as the Issue the work started from or an earlier run's spec, counts against the gap.
 
-Before running anything it shows you the choice: the next taker and how they take the work, what already exists, the steps it picked with the gap each fills, and the ones it skipped and why. Once you confirm, each step runs as it does on its own, stopping where it normally stops, such as `to-spec` checking its testing seams with you.
+`ask-matt` suggests the route that closes it. Before anything runs you see the gap and each step by its exact skill name with the part of the gap it closes; confirming the route is what lets `scope-it` invoke those skills. Each step then runs as it does on its own, stopping where it normally stops. Some routes, for example:
 
-With Matt Pocock's skills as candidates, the choice usually falls out like this:
-
-| Situation | Steps |
+| Where the work stands | A route `ask-matt` might suggest |
 | --- | --- |
-| No spec yet, and the work splits into parts with blocking edges | `to-spec`, then `to-tickets` |
-| No spec yet, and one taker builds it in a single pass elsewhere | `to-spec` |
-| A spec already exists, such as an Issue or a design document, and the work splits into parts | `to-tickets` |
-| A small change you build right now in this session | none |
+| Settled, nothing written, more than one session to build | `to-spec`, then `to-tickets` |
+| A spec Issue exists, the work still needs cutting | `to-tickets` |
+| A behaviour question that paper cannot settle | `prototype`, in a new session |
+| Huge and foggy | `wayfinder`, charting the map |
+| Small, and you build it now | nothing: the scope is already settled |
 
-Any spec skills can be candidates, such as [Superpowers](https://github.com/obra/superpowers)' `brainstorming` and `writing-plans`, or [Addy Osmani](https://github.com/addyosmani/agent-skills)'s `spec-driven-development` and `planning-and-task-breakdown`. It reads what each one takes in and writes to judge whether it fills the gap.
+A route that crosses into a new session, such as a prototype in its own directory or the next `wayfinder` ticket, stops at that boundary and tells you where it continues. Run `scope-it` again from there; what the earlier run recorded counts against the gap.
 
 ## It's working if
 
-- The choice names who takes the work next and what already exists, and every skipped candidate has a reason you agree with.
-- When a spec already exists, it goes straight to tickets, or to nothing, without writing a second spec.
-- For a small change you are about to build, it writes nothing and says what to start from.
+- Before anything is written, you see the gap and every step by its exact skill name.
+- When a spec already exists, the route goes on from it instead of writing a second one.
+- When the scope is already settled, it says so and writes nothing.
 - Each step stops where it normally stops, and what it writes matches what that skill writes when you run it on its own.
-- Running it again after an interruption skips what the first run already wrote.
-- Nothing is implemented or handed off when the run ends.
+- It stops before a step that needs a new session and tells you where to continue.
+- Nothing is built when the run ends.
 
 ## Common questions
 
+**Where did my saved steps go?**
+The route now comes from `ask-matt` on each run, so `~/.config/shihyuho/skills/scope-it/steps.json` is no longer read and can be deleted.
+
+**Can I still use Superpowers or Addy Osmani's skills?**
+No. `scope-it` routes through `ask-matt`, which maps Matt Pocock's skills; run the others directly.
+
 **Why does it stop at each step's own questions now?**
-Choosing the steps replaced the single up-front alignment that answered them for you. Each step now runs as it does on its own, and the only stop `scope-it` adds is the choice.
+The up-front alignment that answered them for you is retired. Each step now runs as it does on its own, and the only stop `scope-it` adds is the route confirmation.
 
 **Where did "who takes it and how it lands" go?**
-Who takes the work next is part of the choice; it is inferred, or named in the invocation. How it lands, such as one pull request for everything, is no longer asked; name it in the invocation and it reaches the steps as a settled decision, or answer it when `to-tickets` asks about blocking edges.
-
-**Where are my saved steps?**
-Still in `~/.config/shihyuho/skills/scope-it/steps.json`, now read as the candidates a run chooses from. Files from earlier versions under `~/.config/softleader/agent-skills/` are no longer read; copy their skills into the new file.
+Name it in the invocation as a settled decision; the route confirmation shows it, `ask-matt` routes with it, and every step receives it.
 
 ## Limitations
 
-- It does not write the spec itself; its content and form come from the steps it runs.
-- It judges what exists from what it can read; a spec it cannot reach counts as missing unless you point it out at the choice.
-- It stops once the chosen steps are done: no handoff, dispatch or implementation.
+- It does not write the scope itself; what is recorded and how comes from the steps on the route.
+- Its routes cover Matt Pocock's skills only, as `ask-matt` maps them.
+- It does not cross a session boundary.
+- It stops at the settled scope: no implementation, handoff or dispatch.

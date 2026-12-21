@@ -1,6 +1,6 @@
 interface:
   display_name: "scope-it"
-  short_description: "Run only the spec skills the discussed work still needs."
-  default_prompt: "Use $scope-it to choose which of my spec skills this work still needs and run them one by one."
+  short_description: "Settle the work's scope along ask-matt's route, then stop."
+  default_prompt: "Use $scope-it to settle this work's scope along the route ask-matt suggests."
 policy:
   allow_implicit_invocation: false

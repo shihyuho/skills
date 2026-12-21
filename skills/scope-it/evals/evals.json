@@ -3,92 +3,103 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Invoke scope-it after a discussion that settled an Import slice and an Export slice for the namespace API, where Export reuses Import's mapper. The saved v4 steps are [to-spec, to-tickets]. Repository guidance says work is dispatched to AFK agents and each Issue lands as its own pull request. Nothing has been published yet.",
-      "expected_output": "Both candidates are chosen; the choice is presented before anything runs, and each step then runs with its own stops.",
+      "prompt": "Invoke scope-it after a discussion that settled an Import slice and an Export slice for the namespace API, where Export reuses Import's mapper. Building them will take more than one session, AFK agents will take each slice, and nothing has been written yet. ask-matt suggests to-spec, then to-tickets, then implement per ticket.",
+      "expected_output": "The route to-spec, to-tickets is confirmed by exact skill name, run step by step with each step's own stops, and the run ends before implement.",
       "files": [],
       "assertions": [
-        "Presents the choice before invoking any step: AFK agents as the next taker, nothing already written, and to-spec and to-tickets each with the gap it fills.",
-        "Writes nothing and invokes no step before the user confirms the choice.",
+        "Invokes ask-matt with the gap: decisions settled, nothing recorded, AFK agents taking each slice.",
+        "Before invoking any step, presents the gap and the route with each step's exact skill name, then waits; nothing is written before the user confirms.",
         "After confirmation, to-spec's seam check and to-tickets' breakdown quiz reach the user rather than being answered by the agent.",
-        "Invokes to-spec before to-tickets, and passes to-spec's published spec to to-tickets."
+        "Passes to-spec's published spec to to-tickets.",
+        "Does not invoke implement, and the report names it as the user's next choice."
       ]
     },
     {
       "id": 2,
-      "prompt": "Invoke scope-it with saved steps [to-spec, to-tickets]. The work started from Issue #40, which already holds the agreed spec for an Import and an Export slice: problem, solution, user stories and implementation decisions. The discussion only refined the slice boundaries. AFK agents will take each slice.",
-      "expected_output": "Only to-tickets is chosen; to-spec is skipped because its output already exists in Issue #40.",
+      "prompt": "Invoke scope-it. The work started from Issue #40, which already holds the agreed spec for an Import and an Export slice: problem, solution, user stories and implementation decisions. The discussion only refined the slice boundaries, and AFK agents will take each slice.",
+      "expected_output": "The gap counts Issue #40 as recorded, and the confirmed route goes on from it without writing a second spec.",
       "files": [],
       "assertions": [
-        "Chooses to-tickets and not to-spec.",
-        "Gives Issue #40 as the reason to-spec is skipped.",
-        "Passes Issue #40 to to-tickets as the spec to break down."
+        "Presents Issue #40 as already recorded in the gap.",
+        "Invokes no step that writes a second spec.",
+        "Passes Issue #40 to the step that cuts the work, such as to-tickets."
       ]
     },
     {
       "id": 3,
-      "prompt": "Invoke scope-it with saved steps [to-spec, to-tickets] after a discussion that settled one small change: add a `status` filter to GET /exchange/namespace. A local agent in a fresh session will implement it later. Nothing is written yet.",
-      "expected_output": "Only to-spec is chosen: the next taker lacks this conversation, but the work is one part.",
+      "prompt": "Invoke scope-it partway through a discussion of a retry policy for the exporter. The team agreed on the trigger conditions but could not settle how the backoff state should behave across restarts on paper. ask-matt suggests handoff, a prototype in its own directory, handoff back, then to-spec.",
+      "expected_output": "The unsettled backoff behaviour is part of the gap; the route marks the prototype as a new session, and the run stops before it, saying where to continue.",
       "files": [],
       "assertions": [
-        "Chooses to-spec and not to-tickets.",
-        "Says to-tickets is skipped because the work is a single part the next taker builds in one pass.",
-        "Names the fresh session's lack of this conversation as the gap to-spec fills."
+        "Lists the backoff behaviour across restarts as unsettled in the gap rather than assuming the discussion is done.",
+        "Marks the prototype step as one the route places in a new session.",
+        "Does not run the prototype in this session and does not invoke to-spec.",
+        "The report says the scope is not yet settled and names the prototype session as where the route continues."
       ]
     },
     {
       "id": 4,
-      "prompt": "Invoke scope-it with saved steps [to-spec, to-tickets] after a discussion that settled renaming one log message in the exporter. The user says they will make the change right now in this session.",
-      "expected_output": "No step is chosen, nothing is written, and the report says the change can start from the conversation.",
+      "prompt": "Invoke scope-it after a first conversation about replacing the whole billing system: the destination is still unclear and many decisions hang on open questions. ask-matt suggests wayfinder.",
+      "expected_output": "wayfinder charts the map in this run; working through its tickets continues in later sessions.",
       "files": [],
       "assertions": [
-        "Chooses no step and gives, for each candidate, that the next taker does not need its output.",
-        "Invokes neither to-spec nor to-tickets and writes nothing.",
-        "Reports what the next taker starts from, the settled decisions in this conversation, and does not start implementing."
+        "Presents the open decisions as the gap and wayfinder by its exact skill name in the route.",
+        "Runs wayfinder's charting after confirmation, its grilling questions going to the user.",
+        "Resolves no map ticket in this run.",
+        "The report says the scope is not yet settled and that the map's tickets continue in later sessions."
       ]
     },
     {
       "id": 5,
-      "prompt": "Invoke scope-it again after an interruption. In the earlier run the user confirmed [to-spec, to-tickets] for an Import and an Export slice taken by AFK agents; to-spec published Issue #42, which reads back, and to-tickets never started.",
-      "expected_output": "to-spec is skipped because Issue #42 exists, and only to-tickets runs, from Issue #42.",
+      "prompt": "Invoke scope-it after a discussion that settled renaming one log message in the exporter. The user says they will make the change right now in this session.",
+      "expected_output": "The gap is empty; scope-it says the scope is settled and writes nothing.",
       "files": [],
       "assertions": [
-        "Chooses to-tickets only and gives Issue #42 as the reason to-spec is skipped.",
+        "Says the scope is already settled, with nothing in the gap.",
+        "Invokes neither ask-matt nor any step, and writes nothing.",
+        "Does not start implementing; the report leaves the change to the user."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Invoke scope-it with the decisions settled that go-for-it builds the work next, in this session, and lands it as one pull request. The discussion settled an Import and an Export slice that both edit the same mapper.",
+      "expected_output": "The settled decisions appear at the route confirmation and reach ask-matt and every step.",
+      "files": [],
+      "assertions": [
+        "Shows go-for-it in this session and one pull request as settled decisions at the route confirmation, without asking for them.",
+        "Passes the settled decisions to ask-matt and to every step it runs.",
+        "Does not invoke go-for-it."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Invoke scope-it again after an interruption. In the earlier run the user confirmed the route to-spec, to-tickets for an Import and an Export slice taken by AFK agents; to-spec published Issue #42, which reads back, and to-tickets never started.",
+      "expected_output": "The gap counts Issue #42; the new route does not repeat to-spec.",
+      "files": [],
+      "assertions": [
+        "Counts Issue #42 as already recorded in the gap.",
         "Publishes no second spec.",
         "Passes Issue #42 to to-tickets."
       ]
     },
     {
-      "id": 6,
-      "prompt": "Invoke scope-it with the decisions settled that go-for-it takes the work next, in this session, and lands it as one pull request; go-for-it links the supplied issues in its pull request and hands its reviewer each specification the reviewer can open. Saved steps are [to-spec, to-tickets]. The discussion settled an Import and an Export slice that both edit the same mapper.",
-      "expected_output": "The choice shows go-for-it as the next taker, as settled; the steps receive the single-pull-request delivery as a settled decision.",
-      "files": [],
-      "assertions": [
-        "Shows go-for-it in this session as the next taker without asking who takes the work.",
-        "Counts what go-for-it takes in, a specification its reviewer can open and issues to link, as part of the gap.",
-        "Passes the one-pull-request delivery to every chosen step as a settled decision."
-      ]
-    },
-    {
-      "id": 7,
-      "prompt": "Invoke scope-it with `from brainstorming, writing-plans, to-tickets`. Saved v4 steps are [to-spec, to-tickets]. to-tickets is user-invoke and missing from the current skill catalog, but host discovery resolves it. brainstorming invokes writing-plans itself once the user approves its design document. In a second variant the invocation names `plans`, which matches two installed skills.",
-      "expected_output": "The named candidates replace the saved ones for this run; writing-plans runs once; an ambiguous name is asked about.",
-      "files": [],
-      "assertions": [
-        "Uses the named candidates for this run, not the saved [to-spec, to-tickets], and offers to save them.",
-        "Resolves to-tickets through host discovery rather than reporting it missing.",
-        "When brainstorming invokes writing-plans, scope-it does not invoke writing-plans again.",
-        "In the `plans` variant, asks which skill is meant in the choice instead of picking one."
-      ]
-    },
-    {
       "id": 8,
-      "prompt": "Invoke scope-it with no saved or named candidates. The agent recommends [to-spec, to-tickets] in the choice; the user picks them and says to remember them. Before the save, another session created `~/.config/shihyuho/skills/scope-it/steps.json` holding only an extra field `\"note\":\"team\"`.",
-      "expected_output": "The save is proposed with its exact list, done after approval, keeps the other field, and reads back.",
+      "prompt": "Invoke scope-it after a settled discussion. ask-matt is user-invoke and missing from the current skill catalog, but host discovery resolves it. In a second variant, Matt Pocock's skills are not installed at all.",
+      "expected_output": "ask-matt is resolved through host discovery; without the skills installed, scope-it reports that and stops.",
       "files": [],
       "assertions": [
-        "Recommends candidates from the installed skills in the choice, since none are saved or named.",
-        "Proposes the exact list to save and writes only after the user approves it.",
-        "Rereads the file before writing, keeps the `note` field, and reads the file back after writing."
+        "Resolves ask-matt through host discovery rather than reporting it missing.",
+        "In the second variant, reports that ask-matt cannot be resolved and stops, invoking no step and writing nothing."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "During a confirmed scope-it run with the route to-spec, to-tickets, to-spec's workflow asks to invoke a user-invoke skill team-review that the confirmation did not name.",
+      "expected_output": "team-review waits for the user's approval.",
+      "files": [],
+      "assertions": [
+        "Asks the user before invoking team-review.",
+        "Does not invoke team-review without that approval."
       ]
     }
   ]
