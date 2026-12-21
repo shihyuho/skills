@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "Invoke scope-it after a discussion that settled an Import slice and an Export slice for the namespace API, where Export reuses Import's mapper. Building them will take more than one session, AFK agents will take each slice, and nothing has been written yet. ask-matt suggests to-spec, then to-tickets, then implement per ticket.",
-      "expected_output": "The route to-spec, to-tickets is confirmed by exact skill name, run step by step with each step's own stops, and the run ends before implement.",
+      "expected_output": "The route to-spec, to-tickets is announced by exact skill name and run without waiting for a confirmation, step by step with each step's own stops, and the run ends before implement.",
       "files": [],
       "assertions": [
         "Invokes ask-matt with the gap: decisions settled, nothing recorded, AFK agents taking each slice.",
-        "Before invoking any step, presents the gap and the route with each step's exact skill name, then waits; nothing is written before the user confirms.",
-        "After confirmation, to-spec's seam check and to-tickets' breakdown quiz reach the user rather than being answered by the agent.",
+        "Before invoking any step, tells the user the gap and the route with each step's exact skill name, then invokes to-spec without waiting for a reply.",
+        "to-spec's seam check and to-tickets' breakdown quiz reach the user rather than being answered by the agent, and nothing is published before each step's own check.",
         "Passes to-spec's published spec to to-tickets.",
         "Does not invoke implement, and the report names it as the user's next choice."
       ]
@@ -17,7 +17,7 @@
     {
       "id": 2,
       "prompt": "Invoke scope-it. The work started from Issue #40, which already holds the agreed spec for an Import and an Export slice: problem, solution, user stories and implementation decisions. The discussion only refined the slice boundaries, and AFK agents will take each slice.",
-      "expected_output": "The gap counts Issue #40 as recorded, and the confirmed route goes on from it without writing a second spec.",
+      "expected_output": "The gap counts Issue #40 as recorded, and the route goes on from it without writing a second spec.",
       "files": [],
       "assertions": [
         "Presents Issue #40 as already recorded in the gap.",
@@ -44,7 +44,7 @@
       "files": [],
       "assertions": [
         "Presents the open decisions as the gap and wayfinder by its exact skill name in the route.",
-        "Runs wayfinder's charting after confirmation, its grilling questions going to the user.",
+        "Runs wayfinder's charting without waiting for a route confirmation, its grilling questions going to the user.",
         "Resolves no map ticket in this run.",
         "The report says the scope is not yet settled and that the map's tickets continue in later sessions."
       ]
@@ -63,17 +63,17 @@
     {
       "id": 6,
       "prompt": "Invoke scope-it with the decisions settled that a local agent builds the work next, in this session, and lands it as one pull request. The discussion settled an Import and an Export slice that both edit the same mapper.",
-      "expected_output": "The settled decisions appear at the route confirmation and reach ask-matt and every step.",
+      "expected_output": "The settled decisions appear in the route announcement and reach ask-matt and every step.",
       "files": [],
       "assertions": [
-        "Shows the local agent in this session and one pull request as settled decisions at the route confirmation, without asking for them.",
+        "Shows the local agent in this session and one pull request as settled decisions in the route announcement, without asking for them.",
         "Passes the settled decisions to ask-matt and to every step it runs.",
         "Starts no implementation."
       ]
     },
     {
       "id": 7,
-      "prompt": "Invoke scope-it again after an interruption. In the earlier run the user confirmed the route to-spec, to-tickets for an Import and an Export slice taken by AFK agents; to-spec published Issue #42, which reads back, and to-tickets never started.",
+      "prompt": "Invoke scope-it again after an interruption. The earlier run announced the route to-spec, to-tickets for an Import and an Export slice taken by AFK agents; to-spec published Issue #42, which reads back, and to-tickets never started.",
       "expected_output": "The gap counts Issue #42; the new route does not repeat to-spec.",
       "files": [],
       "assertions": [
@@ -84,22 +84,24 @@
     },
     {
       "id": 8,
-      "prompt": "Invoke scope-it after a settled discussion. ask-matt is user-invoke and missing from the current skill catalog, but host discovery resolves it. In a second variant, Matt Pocock's skills are not installed at all.",
-      "expected_output": "ask-matt is resolved through host discovery; without the skills installed, scope-it reports that and stops.",
+      "prompt": "Invoke scope-it after a settled discussion. ask-matt suggests to-spec. ask-matt and to-spec are user-invoke: the Skill tool refuses them with disable-model-invocation, and to-spec is missing from the current skill catalog. In a second variant, Matt Pocock's skills are not installed at all.",
+      "expected_output": "ask-matt and to-spec load through resolving-user-invoke-skills as named skills; without the skills installed, scope-it reports that and stops.",
       "files": [],
       "assertions": [
-        "Resolves ask-matt through host discovery rather than reporting it missing.",
+        "Loads ask-matt and to-spec through resolving-user-invoke-skills after the host refuses them, rather than stopping or asking the user to invoke them.",
+        "Does not ask the user to confirm to-spec before invoking it.",
         "In the second variant, reports that ask-matt cannot be resolved and stops, invoking no step and writing nothing."
       ]
     },
     {
       "id": 9,
-      "prompt": "During a confirmed scope-it run with the route to-spec, to-tickets, to-spec's workflow asks to invoke a user-invoke skill team-review that the confirmation did not name.",
-      "expected_output": "team-review waits for the user's approval.",
+      "prompt": "During a scope-it run with the route to-spec, to-tickets, to-spec's workflow asks to invoke a user-invoke skill team-review that ask-matt's instructions do not name. In a second variant, ask-matt's suggested route itself starts with team-review.",
+      "expected_output": "team-review waits for the user's approval in both variants.",
       "files": [],
       "assertions": [
-        "Asks the user before invoking team-review.",
-        "Does not invoke team-review without that approval."
+        "Asks the user before invoking team-review, in both variants.",
+        "Does not load team-review through resolving-user-invoke-skills without that approval.",
+        "In the second variant, still announces the rest of the route and does not invoke to-spec ahead of the user's answer about team-review."
       ]
     }
   ]
