@@ -7,18 +7,18 @@ disable-model-invocation: true
 
 # scope-it
 
-Close the **gap** between where the work stands in this context and a settled scope, along the route `ask-matt` suggests, and stop there. The scope is settled when every decision the work needs is made and recorded where whoever takes the work will look; building it lies past that point, so the run ends before any step that builds.
+Close the **gap** between where the work stands in this context and a settled scope, along the route `ask-matt` suggests, and stop there. Building the work lies past a settled scope, so the run ends before any step that builds.
 
-Requires Matt Pocock's skills, `/mattpocock-skills:ask-matt` and the skills its routes name, set up as they require. When `ask-matt` cannot be resolved, report that and stop.
+Requires Matt Pocock's skills, `/mattpocock-skills:ask-matt` and the skills its routes name, set up as they require. These are user-invoke skills: one missing from the catalog may still be installed, so resolve it before reporting it missing. When `ask-matt` cannot be resolved, report that and stop; report a route step that cannot be resolved at the route confirmation.
 
 ## The gap
 
-The gap is what still stands between the current context and a settled scope: decisions not yet made, and decisions made but not yet recorded where whoever takes the work will look. Assume nothing about how far the discussion got; an unsettled decision is part of the gap. What is already recorded counts against it: the Issue the work started from, a spec, tickets, a map, an earlier run's output.
+A scope is settled when every decision the work needs is made and recorded where whoever takes the work will look. The gap is what still stands between the current context and that: decisions not yet made, and decisions made but not yet recorded. Assume nothing about how far the discussion got; an unsettled decision is part of the gap. What is already recorded counts against it: the Issue the work started from, a spec, tickets, a map, an earlier run's output.
 
 ## Workflow
 
 1. **Read the gap.** Read the conversation, repository guidance and what is already recorded about the work, until you can say what is settled, what is not, and what is recorded where. When the gap is empty, say the scope is settled and end the run.
-2. **Ask for the route.** Invoke `ask-matt` with the gap, what is already recorded and the decisions the invocation settled, asking which route closes this gap. A user-invoke skill missing from the catalog may still be installed; resolve it before reporting it missing. Keep the route up to the settled scope; the steps after it, which build the work, are the user's next choice.
+2. **Ask for the route.** Invoke `ask-matt` with the gap, what is already recorded and the decisions the invocation settled, asking which route closes this gap. Keep the route up to the settled scope; the steps after it, which build the work, are the user's next choice.
 3. **Confirm the route.** Present it and wait for the user:
    - the gap: what is settled, what is not, and what is already recorded;
    - the decisions the invocation settled;

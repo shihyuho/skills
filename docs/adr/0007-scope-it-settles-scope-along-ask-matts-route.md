@@ -17,4 +17,4 @@ This decision supersedes ADR 0006 as the current `scope-it` runtime contract.
 
 ## Consequences
 
-`scope-it` now depends on Matt Pocock's skills. `fire-in-the-hole` settles `go-for-it` in this session and one pull request as decisions, and runs `go-for-it` only when `scope-it` reports the scope settled. Since what is already recorded counts against the gap, running `scope-it` again after an interruption or a new session goes on from what the earlier run wrote.
+`scope-it` now depends on Matt Pocock's skills. `fire-in-the-hole`, which chained `scope-it` with `go-for-it`, is removed. Since what is already recorded counts against the gap, running `scope-it` again after an interruption or a new session goes on from what the earlier run wrote.

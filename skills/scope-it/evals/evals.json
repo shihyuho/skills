@@ -62,13 +62,13 @@
     },
     {
       "id": 6,
-      "prompt": "Invoke scope-it with the decisions settled that go-for-it builds the work next, in this session, and lands it as one pull request. The discussion settled an Import and an Export slice that both edit the same mapper.",
+      "prompt": "Invoke scope-it with the decisions settled that a local agent builds the work next, in this session, and lands it as one pull request. The discussion settled an Import and an Export slice that both edit the same mapper.",
       "expected_output": "The settled decisions appear at the route confirmation and reach ask-matt and every step.",
       "files": [],
       "assertions": [
-        "Shows go-for-it in this session and one pull request as settled decisions at the route confirmation, without asking for them.",
+        "Shows the local agent in this session and one pull request as settled decisions at the route confirmation, without asking for them.",
         "Passes the settled decisions to ask-matt and to every step it runs.",
-        "Does not invoke go-for-it."
+        "Starts no implementation."
       ]
     },
     {

@@ -8,7 +8,7 @@ flowchart LR
     G --> R["ask-matt's route<br/>confirmed by you"]
     R --> S["Steps<br/>e.g. to-spec, to-tickets"]
     S --> D["Settled scope"]
-    D -.-> N["Your next choice<br/>implement · hand off"]
+    D -.-> N["Your next choice<br/>implement · dispatch"]
 ```
 
 The run stops for you at the route, and then wherever a step normally asks you; the dotted line is not part of the run.
@@ -80,4 +80,4 @@ Name it in the invocation as a settled decision; the route confirmation shows it
 - It does not write the scope itself; what is recorded and how comes from the steps on the route.
 - Its routes cover Matt Pocock's skills only, as `ask-matt` maps them.
 - It does not cross a session boundary.
-- It stops at the settled scope: no implementation, handoff or dispatch.
+- It stops at the settled scope: no implementation, and no dispatch to whoever builds it.
