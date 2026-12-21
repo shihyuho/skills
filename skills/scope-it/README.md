@@ -5,13 +5,13 @@ Settle the work's scope from wherever it stands, running the route `ask-matt` su
 ```mermaid
 flowchart LR
     C["This context<br/>wherever the work stands"] --> G["The gap<br/>what is settled · what is not · what is recorded"]
-    G --> R["ask-matt's route<br/>confirmed by you"]
+    G --> R["ask-matt's route<br/>announced to you"]
     R --> S["Steps<br/>e.g. to-spec, to-tickets"]
     S --> D["Settled scope"]
     D -.-> N["Your next choice<br/>implement · dispatch"]
 ```
 
-The run stops for you at the route, and then wherever a step normally asks you; the dotted line is not part of the run.
+The run stops for you only where a step normally asks you; the dotted line is not part of the run.
 
 ## When to use
 
@@ -34,13 +34,13 @@ npx skills add shihyuho/skills --skill scope-it -g
 $scope-it
 ```
 
-Add any decision already settled to the invocation, for example `$scope-it, it lands as one pull request`; the route confirmation shows it, and every step receives it.
+Add any decision already settled to the invocation, for example `$scope-it, it lands as one pull request`; the route announcement shows it, and every step receives it.
 
 ## The gap
 
 The gap is what stands between this context and a settled scope: decisions not yet made, and decisions made but not yet recorded where whoever takes the work will look. Nothing is assumed about how far the discussion got, and whatever is already recorded, such as the Issue the work started from or an earlier run's spec, counts against the gap.
 
-`ask-matt` suggests the route that closes it. Before anything runs you see the gap and each step by its exact skill name with the part of the gap it closes; confirming the route is what lets `scope-it` invoke those skills. Each step then runs as it does on its own, stopping where it normally stops. Some routes, for example:
+`ask-matt` suggests the route that closes it. `scope-it` tells you the gap and each step by its exact skill name with the part of the gap it closes, then starts the first step without waiting; correct the route at any point and it goes on from your correction. Each step runs as it does on its own, stopping where it normally stops, so nothing is published before a step has asked you. Some routes, for example:
 
 | Where the work stands | A route `ask-matt` might suggest |
 | --- | --- |
@@ -54,7 +54,7 @@ A route that crosses into a new session, such as a prototype in its own director
 
 ## It's working if
 
-- Before anything is written, you see the gap and every step by its exact skill name.
+- Before the first step starts, you see the gap and every step by its exact skill name, without being asked to confirm.
 - When a spec already exists, the route goes on from it instead of writing a second one.
 - When the scope is already settled, it says so and writes nothing.
 - Each step stops where it normally stops, and what it writes matches what that skill writes when you run it on its own.
@@ -70,10 +70,13 @@ The route now comes from `ask-matt` on each run, so `~/.config/shihyuho/skills/s
 No. `scope-it` routes through `ask-matt`, which maps Matt Pocock's skills; run the others directly.
 
 **Why does it stop at each step's own questions now?**
-The up-front alignment that answered them for you is retired. Each step now runs as it does on its own, and the only stop `scope-it` adds is the route confirmation.
+The up-front alignment that answered them for you is retired. Each step now runs as it does on its own, and `scope-it` adds no stop of its own.
+
+**Why doesn't it ask me to confirm the route?**
+Every step on a route already stops to ask you before it publishes, so a confirmation in front of them guarded nothing. The announcement shows the route before the first step starts; correct it there or at any later point.
 
 **Where did "who takes it and how it lands" go?**
-Name it in the invocation as a settled decision; the route confirmation shows it, `ask-matt` routes with it, and every step receives it.
+Name it in the invocation as a settled decision; the route announcement shows it, `ask-matt` routes with it, and every step receives it.
 
 ## Limitations
 

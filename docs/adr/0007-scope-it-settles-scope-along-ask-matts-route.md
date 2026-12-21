@@ -1,5 +1,7 @@
 # Scope-it settles scope along ask-matt's route
 
+> Amended by [ADR 0008](0008-scope-it-runs-the-route-without-confirmation.md): the route runs without a confirmation.
+
 This decision supersedes ADR 0006 as the current `scope-it` runtime contract.
 
 ## Context
