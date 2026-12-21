@@ -21,7 +21,7 @@ Shihyu's curated collection of agent skills.
 - **[open-pr](skills/open-pr/)** - Get the current work into a verified pull request, changing only what does not yet match the work.
 - **[push](skills/push/)** - Push the current work to one verified destination, committing it first only if it is still uncommitted.
 - **[revisit](skills/revisit/)** - Recover why a ticket or PR exists and what changed, reassess it against the current version, and discuss the smallest complete change if one is still needed.
-- **[scope-it](skills/scope-it/)** - Settle a piece of work into a spec the next taker can start from: align with you once, then run your own spec skills through without stopping.
+- **[scope-it](skills/scope-it/)** - After a discussion, choose which of your spec skills the work still needs, possibly none, and run them one by one.
 - **[skill-review](skills/skill-review/)** - Review a skill against writing-for-agents, skill-creator and its repository's guidance, applying the warranted corrections with `--fix`.
 - **[splitoff](skills/splitoff/)** - Hand the current conversation to a Claude Code background agent or a native Codex subagent using a generated handoff summary.
 

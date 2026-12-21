@@ -1,47 +1,46 @@
 ---
 name: scope-it
-description: "Align on the work once, then run your chosen spec skills through without stopping."
+description: "Choose which of your spec skills the discussed work still needs, possibly none, and run them one by one."
 license: MIT
 disable-model-invocation: true
 ---
 
 # scope-it
 
-Settle a piece of work into a spec the next taker can start from, through the user's own spec steps, such as `to-spec` then `to-tickets`. Stop for **alignment** once, before the first step: restate the work in your own words and settle who takes it and how it lands. Alignment answers what each step would otherwise stop to ask, including which part waits for which, so after it the steps run through on their own recommendations, pausing only at the reviews of their written output that the user keeps. Each step's skill defines what it produces, where it goes and when it is done. The run ends when the last step is done; handing the work over or implementing it is the user's next choice.
+After a discussion, close the **gap** between what is already written about the work and what its next taker needs to start, by running only the spec steps that fill it. A candidate step fills the gap when the next taker needs its output and nothing they can already open provides it; the other candidates are skipped, and when nothing is missing, no step runs.
+
+## The gap
+
+The gap is what the next taker needs to start, less what they can already open.
+
+- **The next taker** is who takes the work next (this session, another session or agent, or a person) and how they take it: in one go, or as separate parts. Take both from the invocation when it names them; otherwise infer them from the work, the conversation and repository guidance.
+- **What they need** follows from how they take it. Without this conversation, they need its decisions written where they will look. Taking the work as separate parts, they need the parts written with which part waits for which. When the next taker is a skill, what its own workflow takes in counts too: read its `SKILL.md`.
+- **What they can already open** is what is written about this work where they will look: the Issue it started from, a spec, tickets, a design document, an earlier run's output.
 
 ## Workflow
 
-1. **Orient.** Read the conversation, repository guidance and any Issue the work started from. The invocation may name the steps, who takes the work and how it lands; carry what it names into the alignment as settled. Resolve the steps under [Steps](#steps).
-2. **Align.** Present one alignment and wait for the user:
-   - the goal, the problem and the decisions already settled, in your own words;
-   - who takes the work and how it lands, as [Alignment](#alignment) defines them: what the invocation settled, otherwise one recommendation each with its reason from repository guidance or the work;
-   - the steps in order, with any question or save offer [Steps](#steps) calls for, the writes each step's workflow makes, and any starting Issue they build on;
-   - each point where a step's workflow waits for the user to review what it wrote, such as a written spec it asks them to read, which the user keeps or hands to you.
+1. **Read the gap.** Read the conversation, repository guidance and any Issue the work started from, until you can name the next taker and how they take the work, what they need, and what they can already open.
+2. **Choose the steps.** Resolve the candidates under [Candidates](#candidates) and read each one's `SKILL.md` for what it takes in and what it writes. Choose, in candidate order, those whose output fills the gap. Present the choice and wait for the user:
+   - the next taker, how they take the work, and what they can already open;
+   - each chosen step with the part of the gap it fills;
+   - each skipped candidate, and whether its output already exists or the next taker does not need it.
 
-   Fold in the user's corrections and present the alignment again until they confirm it. The confirmation settles the alignment and authorizes the writes it lists for this run, and any save the user accepted; until then, nothing is written.
-3. **Run the steps.** Invoke each step in order, passing the alignment as settled decisions together with the starting Issue and the previous step's output. Follow the step's own workflow. Where it stops to confirm a proposal or asks a question, answer from the alignment and the conversation, or else take its recommendation and note it for the report. At a review the user kept, give them what the step wrote and wait for their verdict. At a review they handed to you, review it yourself: read what the step wrote against the alignment and the settled decisions, then approve it or have the step revise what is missing or wrong and read the revision again; note the verdict for the report. Stop for the user when a question has neither answer nor recommendation, when the answer would change the goal, who takes the work, how it lands or where the output goes, or before a write the alignment did not list. When a step's own workflow runs the next listed step, that run is the next step's. A step is done when its own completion holds, including an approved review of its current output by whoever the alignment named, and its output reads back, or where its workflow goes on into implementation or handoff.
-4. **Report.** List what each step produced, the recommendations taken, and anything unresolved.
+   Fold in the user's corrections and present the choice again until they confirm it. The confirmation authorizes this run to invoke the chosen steps; nothing is written before it.
+3. **Run the steps.** Invoke each chosen step in order, passing the decisions the invocation and the choice settled, the next taker, what they can already open and the previous step's output. Each step runs its own workflow, and its questions and reviews go to the user; its writes follow that workflow. When a step invokes the next chosen step itself, that run is the next step's. A step whose workflow goes on into implementation or handoff ends there, leaving that to the user.
+4. **Report.** What each step wrote and where, and anything a step left unfinished; with no step chosen, what the next taker starts from.
 
-## Alignment
+## Candidates
 
-Two answers settle how the work will be taken: who takes it, an AFK agent, a local agent or a person, and how it lands, `integration`, where one change lands every part together, or `independent`, where each part lands as its own change. Together they decide how the work is cut into parts and which part waits for which. Under `independent`, parts that separate takers land as separate changes need an order where their edits overlap; under `integration`, one taker reconciles the overlap, and a parent never waits for its own children. Carried into the steps as settled decisions, they let the step that cuts the work set its dependencies, and any readiness markers, to match. When `github-issue-conventions` is available, use its meanings of taker, delivery and readiness.
+Candidates are the spec skills a run chooses its steps from, listed in the order they run.
 
-## Steps
-
-The steps are an ordered list of spec skills, each producing what it defines.
-
-Take the steps the invocation names. Otherwise use the saved steps in `steps.json` in the config directory, `~/.config/shihyuho/skills/scope-it/` unless the user's own instructions name another skill config root; report an unusable root instead of falling back:
+Take the candidates the invocation names. Otherwise read the saved candidates from `steps.json` in the config directory, `~/.config/shihyuho/skills/scope-it/` unless the user's own instructions name another skill config root; report an unusable root instead of falling back:
 
 ```json
 {"schema_version":4,"steps":["<skill identity>","<skill identity>"]}
 ```
 
-With neither, recommend steps at alignment from the installed skills and repository guidance. Resolve each step's exact installed identity before presenting the alignment; a user-invoke skill missing from the catalog may still be installed. Ask about an unavailable or ambiguous step in the alignment rather than substituting another.
+With neither, recommend candidates from the installed skills when presenting the choice. Resolve each candidate's exact installed identity first; a user-invoke skill missing from the catalog may still be installed. Ask about an unavailable or ambiguous candidate in the choice instead of substituting another.
 
-Saved steps record the user's consent for later explicit invocations of `scope-it` to invoke them for planning content. They grant no publication, Git or implementation authority; each run's alignment does. When the user picks steps that are not saved, offer in the alignment to save them. Read [preferences.md](references/preferences.md) before saving steps, before migrating preference data, or when the config directory has no `steps.json` and a legacy file exists.
-
-## Resume
-
-After an interruption, read back what each step already produced. Reuse the confirmed alignment while the work it describes is unchanged and continue at the first step that is not done, giving that step what it already wrote, with each item's identity and any review verdict on that version, so it completes what remains, such as a pending review or the remaining writes, instead of repeating what is finished. A changed goal, taker, delivery or destination returns to alignment.
+Saved candidates record the user's consent for later explicit invocations of `scope-it` to invoke them for planning content. When the user picks candidates that are not saved, offer to save them. Save only after the user approves the exact list and the consent it records: reread the file and keep its other fields, write it, and read it back.
 
 $ARGUMENTS

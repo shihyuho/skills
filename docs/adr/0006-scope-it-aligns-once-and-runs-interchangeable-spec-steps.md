@@ -1,5 +1,7 @@
 # Scope-it aligns once and runs interchangeable spec steps
 
+> Superseded by [ADR 0007](0007-scope-it-chooses-steps-by-the-gap.md).
+
 This decision supersedes ADR 0005 as the current `scope-it` runtime contract. Decided in [shihyuho/skills#60](https://github.com/shihyuho/skills/issues/60).
 
 ## Context
