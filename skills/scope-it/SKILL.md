@@ -1,47 +1,31 @@
 ---
 name: scope-it
-description: "Align on the work once, then run your chosen spec skills through without stopping."
+description: "Settle the work's scope from wherever it stands, running the route ask-matt suggests and stopping before implementation."
 license: MIT
 disable-model-invocation: true
 ---
 
 # scope-it
 
-Settle a piece of work into a spec the next taker can start from, through the user's own spec steps, such as `to-spec` then `to-tickets`. Stop for **alignment** once, before the first step: restate the work in your own words and settle who takes it and how it lands. Alignment answers what each step would otherwise stop to ask, including which part waits for which, so after it the steps run through on their own recommendations, pausing only at the reviews of their written output that the user keeps. Each step's skill defines what it produces, where it goes and when it is done. The run ends when the last step is done; handing the work over or implementing it is the user's next choice.
+Close the **gap** between where the work stands in this context and a settled scope, along the route `ask-matt` suggests, and stop there. Building the work lies past a settled scope, so the run ends before any step that builds.
+
+Requires Matt Pocock's skills, `/mattpocock-skills:ask-matt` and the skills its routes name, set up as they require. These are user-invoke skills: one missing from the catalog may still be installed, so resolve it before reporting it missing. When `ask-matt` cannot be resolved, report that and stop; report a route step that cannot be resolved at the route confirmation.
+
+## The gap
+
+A scope is settled when every decision the work needs is made and recorded where whoever takes the work will look. The gap is what still stands between the current context and that: decisions not yet made, and decisions made but not yet recorded. Assume nothing about how far the discussion got; an unsettled decision is part of the gap. What is already recorded counts against it: the Issue the work started from, a spec, tickets, a map, an earlier run's output.
 
 ## Workflow
 
-1. **Orient.** Read the conversation, repository guidance and any Issue the work started from. The invocation may name the steps, who takes the work and how it lands; carry what it names into the alignment as settled. Resolve the steps under [Steps](#steps).
-2. **Align.** Present one alignment and wait for the user:
-   - the goal, the problem and the decisions already settled, in your own words;
-   - who takes the work and how it lands, as [Alignment](#alignment) defines them: what the invocation settled, otherwise one recommendation each with its reason from repository guidance or the work;
-   - the steps in order, with any question or save offer [Steps](#steps) calls for, the writes each step's workflow makes, and any starting Issue they build on;
-   - each point where a step's workflow waits for the user to review what it wrote, such as a written spec it asks them to read, which the user keeps or hands to you.
+1. **Read the gap.** Read the conversation, repository guidance and what is already recorded about the work, until you can say what is settled, what is not, and what is recorded where. When the gap is empty, say the scope is settled and end the run.
+2. **Ask for the route.** Invoke `ask-matt` with the gap, what is already recorded and the decisions the invocation settled, asking which route closes this gap. Keep the route up to the settled scope; the steps after it, which build the work, are the user's next choice.
+3. **Confirm the route.** Present it and wait for the user:
+   - the gap: what is settled, what is not, and what is already recorded;
+   - the decisions the invocation settled;
+   - each step by its exact skill name, with the part of the gap it closes, marking any step the route places in a new session.
 
-   Fold in the user's corrections and present the alignment again until they confirm it. The confirmation settles the alignment and authorizes the writes it lists for this run, and any save the user accepted; until then, nothing is written.
-3. **Run the steps.** Invoke each step in order, passing the alignment as settled decisions together with the starting Issue and the previous step's output. Follow the step's own workflow. Where it stops to confirm a proposal or asks a question, answer from the alignment and the conversation, or else take its recommendation and note it for the report. At a review the user kept, give them what the step wrote and wait for their verdict. At a review they handed to you, review it yourself: read what the step wrote against the alignment and the settled decisions, then approve it or have the step revise what is missing or wrong and read the revision again; note the verdict for the report. Stop for the user when a question has neither answer nor recommendation, when the answer would change the goal, who takes the work, how it lands or where the output goes, or before a write the alignment did not list. When a step's own workflow runs the next listed step, that run is the next step's. A step is done when its own completion holds, including an approved review of its current output by whoever the alignment named, and its output reads back, or where its workflow goes on into implementation or handoff.
-4. **Report.** List what each step produced, the recommendations taken, and anything unresolved.
-
-## Alignment
-
-Two answers settle how the work will be taken: who takes it, an AFK agent, a local agent or a person, and how it lands, `integration`, where one change lands every part together, or `independent`, where each part lands as its own change. Together they decide how the work is cut into parts and which part waits for which. Under `independent`, parts that separate takers land as separate changes need an order where their edits overlap; under `integration`, one taker reconciles the overlap, and a parent never waits for its own children. Carried into the steps as settled decisions, they let the step that cuts the work set its dependencies, and any readiness markers, to match. When `github-issue-conventions` is available, use its meanings of taker, delivery and readiness.
-
-## Steps
-
-The steps are an ordered list of spec skills, each producing what it defines.
-
-Take the steps the invocation names. Otherwise use the saved steps in `steps.json` in the config directory, `~/.config/shihyuho/skills/scope-it/` unless the user's own instructions name another skill config root; report an unusable root instead of falling back:
-
-```json
-{"schema_version":4,"steps":["<skill identity>","<skill identity>"]}
-```
-
-With neither, recommend steps at alignment from the installed skills and repository guidance. Resolve each step's exact installed identity before presenting the alignment; a user-invoke skill missing from the catalog may still be installed. Ask about an unavailable or ambiguous step in the alignment rather than substituting another.
-
-Saved steps record the user's consent for later explicit invocations of `scope-it` to invoke them for planning content. They grant no publication, Git or implementation authority; each run's alignment does. When the user picks steps that are not saved, offer in the alignment to save them. Read [preferences.md](references/preferences.md) before saving steps, before migrating preference data, or when the config directory has no `steps.json` and a legacy file exists.
-
-## Resume
-
-After an interruption, read back what each step already produced. Reuse the confirmed alignment while the work it describes is unchanged and continue at the first step that is not done, giving that step what it already wrote, with each item's identity and any review verdict on that version, so it completes what remains, such as a pending review or the remaining writes, instead of repeating what is finished. A changed goal, taker, delivery or destination returns to alignment.
+   Fold in the user's corrections and present the route again until they confirm it. The confirmation authorizes this run to invoke exactly the skills it names; nothing is written before it.
+4. **Run the route.** Invoke each step in order, passing the gap, the settled decisions and the previous step's output. Each step runs its own workflow, and its questions and reviews go to the user; its writes follow that workflow. When a step invokes the next step itself, that run is the next step's; a user-invoke skill the confirmation did not name waits for the user's approval. Stop before a step the route places in a new session, and where a step's workflow goes on into building the work.
+5. **Report.** What each step wrote and where, what remains of the gap, and where the route continues: the step for a new session, or the settled scope.
 
 $ARGUMENTS
